@@ -1,19 +1,14 @@
 cff-version: 1.2.0
-message: "Please cite the archived version of this research paper and its verification materials."
+message: "Working draft of version 0.2.0. The concept DOI identifies the series."
 title: "A polynomial threshold for two-sided modular Hadamard matrices"
 type: software
-version: 0.1.0
+version: 0.2.0
 authors:
   - family-names: Kline
     given-names: Jeffery
 repository-code: "https://github.com/jeff-kline/modular-hadamard-polynomial-threshold"
 license: GPL-3.0-only
-date-released: 2026-12-03
-doi: 10.5281/zenodo.24767841
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.24767841
-    description: Version DOI for v0.1.0
   - type: doi
     value: 10.5281/zenodo.24767840
     description: All versions

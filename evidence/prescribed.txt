@@ -1,0 +1,2 @@
+m=3, orders 3 x 19 = 57 -> 177, all 16 patterns, both Grams and recovered entries passed
+m=15, orders 48 x 64 = 3072 -> 5172, D=2100, gcd(n,15)=3, wrong lift rejected modulo 25, both Grams and recovered entries passed

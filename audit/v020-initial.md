@@ -1,0 +1,5 @@
+# Initial statement-only examination, 3 December 2026
+
+The examiner received the odd-modulus statement, admissibility criterion and equivalence relation before reading any manuscript or prior review. Its returned assessment follows.
+
+Sealed Stage 1. I find no counterexample to the stated sufficiency. At p|gcd(n,m), the two Gram identities are separate obligations: HH^T=nI does not justify H^TH=nI by inversion. Modulo such p the row and column spaces must be totally isotropic, so an invertible k-square pattern requires k≤⌊n/2⌋, compatible with the stated threshold for a suitably chosen absolute C. At unit n and odd order, determinants force n to be a square, in agreement with admissibility. For counting at fixed m take k=floor(n/(2C m^79)) once n≥2C m^93; for each equivalence class at most 2·(n)_k²·2^(2k) distinct ordered signed/transposed k-patterns occur, versus 2^(k²) patterns. The O(k log n+k) logarithmic loss is negligible. The conclusion uses m≥3 so ±1 are distinct even if equivalence is read modulo m. Stage 2 should verify the singular-order treatment, uniform absolute constant and direction of both Gram identities.

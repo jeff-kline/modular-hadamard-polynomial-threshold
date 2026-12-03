@@ -20,11 +20,11 @@
 \raggedbottom
 \title{A polynomial threshold for two-sided modular Hadamard matrices}
 \author{Jeffery Kline}
-\date{2 December 2026\\[3pt]\small Version 0.1.0, \href{https://doi.org/10.5281/zenodo.24767841}{doi:10.5281/zenodo.24767841}}
+\date{3 December 2026\\[3pt]\small Version 0.2.0, working draft}
 \begin{document}
 \maketitle
 \begin{abstract}
-Which orders admit a square matrix of signs whose distinct rows and distinct columns are orthogonal modulo a given integer $M$? Kuperberg proposed an arithmetic test for the usual row condition at prime moduli, and recent work gives the row classification at all large orders for each fixed modulus. We prove a threshold polynomial in $M$, uniform over all moduli, with both conditions. Write $M=2^a m$ with $m$ odd. There is an absolute constant $C$ such that for every $n\ge CM^{212}$, such a matrix of order $n$ exists if and only if $\gcd(4,M)$ divides $n$ and $n$ is a sum of $\gcd(n,4)$ squares modulo $m$. When $a\le1$, $Cm^{93}$ suffices. The column condition is proved even when $n$ shares a prime factor with $M$, where the usual inversion argument does not apply. The constant is effective if the cutoff in Beth's bound on mutually orthogonal Latin squares is effective. For each fixed odd $m$, any prescribed $k$ by $k$ sign pattern occurs as a submatrix of such a matrix at every sufficiently large order $n$ passing the test, provided $k\le c_m n^{1/4}$ for a constant $c_m>0$.
+Which orders admit a square matrix of signs whose distinct rows and distinct columns are orthogonal modulo a given integer $M$? Kuperberg proposed an arithmetic test for the usual row condition at prime moduli, and recent work gives the row classification at all large orders for each fixed modulus. We prove a threshold polynomial in $M$, uniform over all moduli, with both conditions. Write $M=2^a m$ with $m$ odd. There is an absolute constant $C$ such that for every $n\ge CM^{212}$, such a matrix of order $n$ exists if and only if $\gcd(4,M)$ divides $n$ and $n$ is a sum of $\gcd(n,4)$ squares modulo $m$. When $a\le1$, $Cm^{93}$ suffices. The column condition is proved even when $n$ shares a prime factor with $M$, where the usual inversion argument does not apply. The constant is effective if the cutoff in Beth's bound on mutually orthogonal Latin squares is effective. For each fixed odd modulus, an arbitrary square pattern of signs can occupy a positive fraction of the rows and columns at every sufficiently large order passing the test. This gives $2^{\Theta_m(n^2)}$ inequivalent matrices at each such order.
 \end{abstract}
 
 \section{The orders}
@@ -53,7 +53,7 @@ Marrero and Butson \cite{mb} introduced modular Hadamard matrices. Lee and Szöl
 The manuscript \cite{andres} gives the square-count criterion in arithmetic progressions at every odd modulus and pointwise for several classes, including moduli having at most two distinct prime factors. Its necessity argument, affine nets and Paley--Frobenius construction enter below. Marosi gives a fixed-modulus theorem at multiples of four, an odd-order classification, and propagation in occupied twice-odd classes \cite{marosi}. Combined with the progression starters in \cite{andres}, the last result gives the qualitative row-Gram classification. The present assertion bounds the pointwise threshold uniformly in $M$ and constructs both Grams. Yum proves both identities at every multiple of four for modulus $256$ and exhibits an order-$256$ example separating the two identities \cite{yum}. Yum's two-field character matrix and sparse weighing enlargement \cite{yum} supply the increment. We use a form that preserves the entire preceding matrix and both Grams.
 
 \paragraph{Proof outline.}
-The arithmetic criterion for a twice-odd order is local at each prime power. To realize all local choices in one matrix we need four types of seed, with prescribed quadratic characters at $3$ and $5$. Two are elementary. The plane--core construction gives a seed of order $2v$ with $v\equiv-2\bmod m$. Marosi's identity multiplier changes its half-order to $-4\bmod m$. The four seeds let us apply a single finite-field construction and then increase the order by a fixed increment, retaining a submatrix that permits the next increase. The larger exponent $212$ enters only for moduli divisible by four, treated in Appendix~\ref{sec:four}. Section~\ref{sec:conseq} uses this persistence to prescribe a square submatrix at each sufficiently large admissible order.
+The arithmetic criterion for a twice-odd order is local at each prime power. To realize all local choices in one matrix we need four types of seed, with prescribed quadratic characters at $3$ and $5$. Two are elementary. The plane--core construction gives a seed of order $2v$ with $v\equiv-2\bmod m$. Marosi's identity multiplier changes its half-order to $-4\bmod m$. The four seeds let us apply a single finite-field construction and then increase the order by a fixed increment, retaining a submatrix that permits the next increase. The larger exponent $212$ enters only for moduli divisible by four, treated in Appendix~\ref{sec:four}. Section~\ref{sec:patterns} uses this persistence to prescribe every sign in a square of side proportional to the target order at each fixed odd modulus.
 
 \section{Necessary conditions}
 For $p^e\parallel m$, write $v_p(n)$ for the $p$-adic valuation. At an odd order a square modulo $p^e$ means either zero or a residue of even valuation whose unit part is square modulo $p$. At a twice-odd order the two-square criterion says precisely
@@ -222,7 +222,7 @@ For clarity, at $4\mid n$ and odd $m$ there is a shorter ordinary Paley starter.
 
 The odd square branch of Section~\ref{sec:nets} and these two constructions prove Theorem~\ref{th:main} for odd moduli. The parity reduction in Section~2 proves it for twice an odd modulus. For $4\mid M$, Appendix~\ref{sec:four} supplies every sufficiently large multiple of four. The cases $M=1,2$ follow directly from parity.
 
-\section{Constructive bounds and prescribed entries}\label{sec:conseq}
+\section{Constructive bounds and finite exceptions}\label{sec:conseq}
 \begin{proposition}\label{th:unit}
 Suppose $n\equiv2\bmod4$, and no prime $p\equiv3\bmod4$ divides both $n$ and the odd modulus $m$. Write $\rho=\rad(\gcd(m,n))$. For every fixed $\eps>0$ there is an effective threshold
 \[
@@ -240,23 +240,6 @@ There is also an effective alternative for arbitrary singular orders, if the exp
 
 In the bound with a single exponent $93$, $C$ is absolute. It is effective if Beth's uniform cutoff for the supply of Latin squares is effective. We use its asymptotic form and do not extract that cutoff. For fixed $m$ one can nevertheless compute a threshold: for each required class enumerate candidate net orders in increasing order and the finite systems of Latin squares at each order, stopping at the first successful net. Beth guarantees termination. Take the maximum of the resulting starter bounds over the finitely many target classes. This gives no numerical uniform constant. The bound in Appendix~\ref{sec:four} is effective independently of Beth.
 
-Wallis and Craigen embed prescribed sign matrices in ordinary Hadamard matrices of a suitable order \cite{wallis,craigen}. Here the order of the modular host may be prescribed as well.
-
-\begin{corollary}\label{th:pattern}
-Fix an odd modulus $m$. For every sufficiently large admissible $n$ and every prescribed $k$ by $k$ sign matrix with $k\le c_m n^{1/4}$, there is a witness at order $n$ having that submatrix. The rows and columns may be selected independently. Uniformly in $m\ge3$, it suffices that $n$ be admissible and
-\[
- n\ge C m^{83}(m+k^2)^{10}.
-\]
-\end{corollary}
-\begin{proof}
-Prescribe a square of side $s+k$ in the marked prime-field factor. Put the weighing mark and the desired pattern in disjoint diagonal squares; fill the remaining entries arbitrarily. Every tensor step keeps a block with that pattern after a possible overall sign choice. Lemma~\ref{lem:increment} recovers the entire old matrix after each use. For fixed $m$, all other choices can be fixed for each of the finitely many classes modulo $4m$. The prime number theorem in a fixed reduced progression gives a permissible $P=O_m(1+k^2)$, above the slope cutoff and avoiding the fixed increment. Padding and enlargement therefore work above $C_m(1+k^4)$.
-
-Uniformly use Lemma~\ref{lem:nets} with $d=s+k$. Before multiplying by $P^2$, the largest exponent in the starter times the increment is $27+11+29.6+15=82.6$. In the four-divisible construction $gD\ll_\eps m^{40+\eps}$. Since $s\ll_\eps m^\eps$ and $D$ is polynomial in $m$, $P^2\ll_\eps m^\eps(m+k^2)^{10}$. Absorb the total slack in $0.4$. The case $m=1$ permits every sign pattern directly.
-\end{proof}
-
-\paragraph{Counting witnesses.}
-For each fixed odd $m$, every sufficiently large admissible order $n$ has at least $2^{b_m\sqrt n}$ inequivalent two-sided witnesses, for some $b_m>0$. Equivalence allows independent signed permutations of rows and columns and transposition. To see this, choose $k=\lfloor c_m n^{1/4}\rfloor$ from Corollary~\ref{th:pattern}. All $2^{k^2}$ sign patterns occur. A single equivalence class yields at most $2(2n)^{2k}$ ordered patterns: select and order the rows and columns, choose their signs, and allow a transpose. The base-two logarithm of the number of classes is at least $k^2-2k\log_2(2n)-1$, which exceeds $b_m\sqrt n$ for all sufficiently large $n$.
-
 For unit squares the conditional exponent can also be made explicit. Under Dirichlet GRH, the least prime in a reduced class modulo $q>3$ is bounded by $(\varphi(q)\log q)^2$ \cite{lls}. Put $r=\omega(m)$,
 \[
  W=\min\{m,\,2(2r+1)3^r\},\quad S=W^2,\quad T=2S^2+m,\quad
@@ -267,6 +250,64 @@ Let $K$ be the least dyadic multiple of $2m$ exceeding $T+2m(2+\lceil\log_2 B\rc
 The finite exceptions give a lower bound on the true threshold. For odd $m\ge5$, the order $n=2m-4$ is $2\bmod4$, lies below $2m$, and is a unit modulo $m$. Every off-diagonal dot would be an even multiple of $m$ of magnitude less than $2m$, hence zero. Three mutually orthogonal sign rows force $4\mid n$, a contradiction. Thus the least twice-odd cutoff is at least $2m-3$. At odd orders, Kuperberg's Theorem~6.1 applies to every modular Hadamard matrix of odd order $n<3m$ with $(n,m)=1$. For odd $m>1$, the order $2m+1$ satisfies both hypotheses. The specialization after the theorem requires $m^2+(m+1)^2$ to be a perfect square \cite[Theorem~6.1 and p.~14 of the arXiv version]{kuperberg}. When $m\equiv1\bmod3$ it equals $2\bmod3$, although $n\equiv1\bmod m$ is admissible. The odd-order cutoff is at least $2m+2$ on this infinite family. At multiples of four, any individual failure of modular existence would rule out an ordinary Hadamard matrix at that order.
 
 As a finite check of the splice, modulo $15$ take $z=29$, $\ell=43$, $j=19$. The plane has $871$ points, the core has side $835$, and the resulting matrix has order $1706$. Its half-order $853$ is $-2\bmod15$. Direct calculation of all $1{,}454{,}365$ unordered off-diagonal products in each Gram gives zero modulo $15$.
+
+\section{Prescribing a square of signs}\label{sec:patterns}
+Wallis and Craigen embed prescribed sign matrices in ordinary Hadamard matrices of a suitable order \cite{wallis,craigen}. Here the reader may also prescribe the order of the host. Call $n$ admissible for an odd modulus $m$ if it is a sum of $\gcd(n,4)$ squares modulo $m$. Rows and columns of a submatrix may be selected independently.
+
+\begin{theorem}\label{th:pattern}
+Let $m\ge3$ be odd. For every $k$ by $k$ sign matrix $X$, $k\ge1$, and every admissible $n$ with
+\[
+ n\ge C(m^{93}+m^{79}k),
+\]
+there is a sign matrix of order $n$ satisfying \eqref{eq:two} modulo $m$ and containing $X$. The absolute constant has the same effectiveness qualification as in Theorem~\ref{th:main}. In particular, for each fixed odd $m$, every pattern of side $k\le c_m n$ can be prescribed at every sufficiently large admissible order, for some $c_m>0$.
+\end{theorem}
+
+The \href{https://doi.org/10.5281/zenodo.24767841}{first version of this paper} prescribed the pattern in the affine factor of Lemma~\ref{lem:nets} and obtained $k\le c_m n^{1/4}$. We instead place the pattern in the factor that adjusts the order in Lemma~\ref{lem:pad}. The size of the marked starter is then independent of $k$.
+
+Marrero and Butson gave tensor constructions, existence at orders $0,4\bmod m$, and block constructions with signed all-ones borders \cite[Theorems 2.1--2.5]{mb2}. At order $mt$ replication alone already embeds any $t$ by $t$ sign matrix $Y$: both Grams of $Y\otimes J_m$ vanish modulo $m$. The next lemma embeds the signs when the Gram scalar is $4\bmod m$. It will let us use the same marked starters as in the classification.
+
+\begin{lemma}\label{lem:patternpad}
+
+Let $m\ge2$ and $j\equiv4\pmod m$. If $j\ge4+2mk$, every sign pattern of side $k\ge1$ occurs in a two-sided $m$-modular matrix of order $j$.
+\end{lemma}
+\begin{proof}
+Put $a=mk$, $b=j-4-a=m\ell$, so $\ell\ge k$. Extend the pattern by columns to a $k$ by $\ell$ sign matrix $Y$. In $W=Y\otimes J_m$ choose one row and one column per original pattern index to recover the pattern. Every row sum, every column sum, and every entry of both Grams of $W$ is divisible by $m$, since the entries contributing to each sum occur in groups of $m$ equal terms.
+
+Write $e_d$ for the all-ones column, $R_d=J_d-2I_d$, $e=e_4$ and $v=(1,1,-1,-1)\tr$. Form the sign matrix
+\[
+ F=\begin{pmatrix}
+ R_4 & e e_a\tr & -v e_b\tr\\
+ e_a e\tr & R_a & W\\
+ e_b v\tr & -W\tr & R_b
+ \end{pmatrix}.
+\]
+Here $R_4^2=4I$, $R_4e=2e$, $R_4v=-2v$ and $e\tr v=0$. In $FF\tr$ the first diagonal block is $4I+aee\tr+bvv\tr\equiv4I$. Each other diagonal block reduces to $4J_d+R_d^2=4I_d+dJ_d\equiv4I_d$, for $d=a,b$. The top-middle block reduces to $(2+a-2)e e_a\tr$ and the top-right block to $(-2-(b-2))v e_b\tr$, both zero modulo $m$. The middle-right block is $-R_aW+WR_b=-J_aW+WJ_b\equiv0$. Finally $F\tr$ is the same array with $(v,W)$ replaced by $(-v,-W)$, so the calculation applies to the other Gram. Both equal $jI$ modulo $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:pattern}]
+Take the marked starter $H$ of order $h$ and the increment $D$ for $n$ from Sections~\ref{sec:nets}--\ref{sec:realize}, using only the weighing mark in the starter. By Lemmas~\ref{lem:period} and~\ref{lem:pad}, $4m\mid D$ and there is a class $j_0\bmod D$ with $j_0\equiv4\bmod m$ and $hj_0\equiv n\bmod D$. At a prime $p\mid(m,n)$ we have $v_p(D)=v_p(m)$, so the first congruence and $4h\equiv n\bmod m$ already give the second at that prime. Choose the representative $j$ of this class in
+\[
+ 4+2mk\le j<4+2mk+D .
+\]
+Let $\sigma$ be any entry of $H$ and apply Lemma~\ref{lem:patternpad} to $\sigma X$ at order $j$. Both Gram identities tensor. A positive entry of $F$ retains a copy of $H$ in $H\otimes F$, with its mark. The block $\sigma F$ contains $X$. As $hj\equiv n\bmod D$, the mark is calibrated at the new order. For $n\ge h(D+4+2mk)$, Lemma~\ref{lem:increment} reaches $n$ in $(n-hj)/D$ steps, each preserving the whole previous matrix.
+
+For the square and four-divisible routes the bounds on $hD$ in Sections~\ref{sec:nets} and~\ref{sec:realize} are already smaller than $m^{78}$ up to a constant. For the twice-odd route the exponents for $h$ alone sum to $27+11+29.6+10=77.6$, and the increment adds $15$. Dividing a fixed slack of less than $0.4$ among the factors gives $h\ll m^{78}$ and $hD\ll m^{93}$ in every case. These inequalities give the stated threshold. For example, take $n\ge2Cm^{93}$ and $k\le n/(2Cm^{79})$.
+\end{proof}
+
+\begin{corollary}\label{cor:count}
+For fixed odd $m\ge3$, the number of inequivalent two-sided witnesses at every sufficiently large admissible order $n$ is $2^{\Theta_m(n^2)}$. Equivalence allows independent signed row and column permutations and transposition.
+\end{corollary}
+\begin{proof}
+Choose $k=\lfloor c_m n\rfloor$ from Theorem~\ref{th:pattern}, decreasing $c_m$ if necessary. All $2^{k^2}$ patterns occur. Each equivalence class accounts for at most $2(2n)^{2k}$ ordered patterns by selecting the row and column indices, their signs, and whether to transpose. Thus the base-two logarithm of the count is at least $k^2-2k\log_2(2n)-1=\Omega_m(n^2)$ and at most $n^2$.
+\end{proof}
+
+In an ordinary Hadamard matrix of order $n$ the operator norm is $\sqrt n$. Restriction to selected rows and columns cannot increase that norm. An all-positive square of side $k$ has norm $k$, so its side is at most $\sqrt n$. Theorem~\ref{th:pattern} allows even this pattern to have side $\lfloor c_m n\rfloor$ at every sufficiently large admissible modular order. For modulus one any sign matrix suffices. For $M=2m$ with $m$ odd and $n$ even, parity gives the same prescribed-pattern conclusion from modulus $m$.
+
+\paragraph{Several moduli and ordinary orthogonality.}
+At multiples of four, a uniform existence bound $n\ge CM^\beta$ with $0<\beta<1$ would give ordinary Hadamard matrices at every sufficiently large such order. Take $M=n+1$. Every off-diagonal dot product is a multiple of $M$ with absolute value at most $n$, hence zero. Conversely, ordinary orthogonality satisfies every modulus. Theorem~\ref{th:main} also gives a single matrix working simultaneously modulo every integer up to $c\log n$, for each fixed $0<c<1/212$ and all sufficiently large multiples of four. Indeed, for $x=\lfloor c\log n\rfloor$, take $M=\lcm(1,\ldots,x)$. By the prime number theorem $\log M=(1+o(1))x$, so eventually $CM^{212}\le n$. A simultaneous statement of this type for $c>1$ would force ordinary orthogonality, since then $M>n$. Here $\log$ is natural.
+
+\paragraph{Open questions.}
+Does linear prescribed side hold at every sufficiently large admissible order for moduli divisible by four? Lemma~\ref{lem:patternpad} already handles one residue class, but the appendix uses a different construction to reach other classes. What is the least possible uniform threshold exponent in each parity class? In the appendix the case $3\mid M$, $n\equiv1\bmod3$ prevents the use of weight one throughout. Can a different mark remove that constraint? An explicit cutoff in the Latin-square bound used in Lemma~\ref{lem:nets} would also give a numerical starting point for that step.
 
 \appendix
 \section{The four-divisible bound for arbitrary modulus}\label{sec:four}
@@ -401,6 +442,7 @@ AI assisted the derivations, the computer verification, the literature search an
 \bibitem{ls} M. H. Lee and F. Szöllősi, \emph{Hadamard matrices modulo 5}, J. Combin. Des. \textbf{22} (2014), 171--178. \href{https://arxiv.org/abs/1307.1981}{arXiv:1307.1981}.
 \bibitem{liv} I. Livinskyi, \emph{Asymptotic existence of Hadamard matrices}, MSc thesis, University of Manitoba (2012), \href{https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/46d98169-d70f-4d13-b3c7-a657d0ce68e2/content}{Section 5.3, Theorem 5.5}.
 \bibitem{marosi} Mapika mathematical research (\href{https://github.com/Mapika}{Mark Marosi}), \href{https://github.com/Mapika/math/blob/cb907381a2dcf27708f9b22225be7be02b8c8b1e/research/modular-hadamard/asymptotic-modular-hadamard.tex}{\emph{Modular Hadamard matrices at every sufficiently large multiple of four}}, with accompanying \href{https://github.com/Mapika/math/tree/cb907381a2dcf27708f9b22225be7be02b8c8b1e/Unsolved/Papers}{odd-spectrum and phase-multiplication proofs} and \href{https://github.com/Mapika/math/blob/cb907381a2dcf27708f9b22225be7be02b8c8b1e/search/Wiki2/xia_difference_sets_blueprint.md}{Xia difference-set blueprint}, revision \texttt{cb90738}.
+\bibitem{mb2} O. Marrero and A. T. Butson, \href{https://doi.org/10.4153/CJM-1972-114-7}{\emph{Modular Hadamard matrices and related designs II}}, Canad. J. Math. \textbf{24} (1972), 1100--1109.
 \bibitem{mb} O. Marrero and A. T. Butson, \href{https://doi.org/10.1016/0097-3165(73)90073-3}{\emph{Modular Hadamard matrices and related designs}}, J. Combin. Theory Ser. A \textbf{15} (1973), 257--269.
 \bibitem{bw} P. Wocjan and T. Beth, \emph{New construction of mutually unbiased bases in square dimensions}, Section 4, \href{https://arxiv.org/abs/quant-ph/0407081}{arXiv:quant-ph/0407081}.
 \bibitem{sy} J. Seberry and M. Yamada, \href{https://documents.uow.edu.au/~jennie/WEBPDF/139_1990.pdf}{\emph{On the products of Hadamard matrices, Williamson matrices and other orthogonal matrices using M-structures}}, J. Combin. Math. Combin. Comput. \textbf{7} (1990), 97--137.

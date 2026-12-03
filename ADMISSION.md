@@ -1,5 +1,9 @@
 # Admission record
 
+**Version 0.2.0 is a working draft.** Its proof review, priority comparison and reproducible checks are recorded in this checkout. Public release, archival verification and author sign-off on the final prose are pending.
+
+## Archived first edition
+
 Current verdict: ADMITTED (2 December 2026, Chicago).
 
 Jeffery Kline. *A polynomial threshold for two-sided modular Hadamard matrices*, version 0.1.0.

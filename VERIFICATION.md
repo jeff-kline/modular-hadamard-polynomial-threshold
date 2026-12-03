@@ -1,6 +1,6 @@
 # Verification
 
-The paper builds with pdfTeX, LaTeX and the standard packages named in the source. Run from the release root:
+The paper builds with pdfTeX, LaTeX and the standard packages named in the source. Run these commands from the root of the checkout being checked.
 
 ~~~sh
 make verify
@@ -8,7 +8,7 @@ make paper
 shasum -a 256 -c MANIFEST.sha256
 ~~~
 
-The build uses a fixed PDF timestamp and two LaTeX passes, including from an empty auxiliary directory. The reference environment was pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts). For exact PDF-byte reproduction use the same TeX installation. The PDF supplied with the release has 16 pages.
+The build uses a fixed PDF timestamp and two LaTeX passes, including from an empty auxiliary directory. The reference environment was pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts). For exact PDF-byte reproduction use the same TeX installation. The archived first edition has 16 pages.
 
 Archived PDF SHA-256: `5d42a562efcb288f291dc812d14d137c71b00ba7b06e642dfdc9d0f3ef9dfec7`.
 
@@ -20,6 +20,15 @@ The finite checks require Ruby with its standard prime library and a C++17 compi
 
 The proof treats Beth’s asymptotic theorem, the stated prime estimates, and the other named published theorems as external mathematical inputs. Finite examples do not establish the asymptotic conclusion.
 
-GitHub’s Markdown renderer recognized all 20 inline mathematical expressions in the candidate README. The 16-page PDF has embedded Type 1 fonts, and the author name, ligatures and accented names were checked in extracted text.
+For v0.1.0, GitHub’s Markdown renderer recognized all 20 inline mathematical expressions in the candidate README. The 16-page PDF has embedded Type 1 fonts, and the author name, ligatures and accented names were checked in extracted text.
 
-Living PDF with the version DOI in its title block, SHA-256 `7ba4832f6a741fe8c1fe3e4c7a928c8929264641f1770625fbc7f474db16402e`.
+First-edition living PDF with the version DOI in its title block, SHA-256 `7ba4832f6a741fe8c1fe3e4c7a928c8929264641f1770625fbc7f474db16402e`.
+
+## Prescribed patterns in v0.2.0
+
+The additional C++17 executable in `make verify` constructs the sign entries of the padding factor, the tensor starter and the enlarged matrix. At each stage it checks both Grams by packing the actual rows and columns and computing every unordered dot product. It checks every entry of the previous matrix on the retained indices, then reads back the prescribed square.
+
+* At modulus 3 it tests all 16 patterns of side two through orders 3, 57 and 177. The padding has an extra column group, so it also exercises a rectangular repeated block and an odd target.
+* At modulus 15 the starter is the ordinary Paley matrix of order 48, the padding has order 64, and the tensor has order 3072. The weight-one enlargement uses primes 191 and 11, so the increment is 2100 and the final order is 5172. Only 3 divides both the target and the modulus. The increment has exactly one factor of 3 and two factors of 5. Replacing 64 by 79 preserves its residue modulo 15 and fails the required lift modulo 25. The executable checks that distinction as well as the prescribed square and both full Grams.
+
+The 18-page draft PDF built without LaTeX warnings. Its SHA-256 is `b2dbdb201e48aedd6545ff577cc9fbca723889dd023145a8adb50670165d79ac`. The `make verify` run matched all four pinned outputs.
