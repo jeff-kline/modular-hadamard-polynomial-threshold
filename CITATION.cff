@@ -8,3 +8,12 @@ authors:
     given-names: Jeffery
 repository-code: "https://github.com/jeff-kline/modular-hadamard-polynomial-threshold"
 license: GPL-3.0-only
+date-released: 2026-12-03
+doi: 10.5281/zenodo.24767841
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24767841
+    description: Version DOI for v0.1.0
+  - type: doi
+    value: 10.5281/zenodo.24767840
+    description: All versions

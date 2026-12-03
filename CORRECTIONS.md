@@ -5,3 +5,5 @@ Please report a mathematical, computational or attribution issue through the [re
 The living repository will record dated corrections and their effects. Changes to a material claim or the supporting proof require a new tag and archive version. Earlier tags remain available. A withdrawal will identify the affected results, explain the reason and link to a replacement when one exists.
 
 Version 0.1.0 is the initial release.
+
+2 December 2026 (Chicago). The living repository records the [version DOI](https://doi.org/10.5281/zenodo.24767841), the archive comparison and the Public Work listing. The tag retains its original title block and prepublication metadata. No mathematical statement changed in this update.

@@ -10,7 +10,7 @@ shasum -a 256 -c MANIFEST.sha256
 
 The build uses a fixed PDF timestamp and two LaTeX passes, including from an empty auxiliary directory. The reference environment was pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts). For exact PDF-byte reproduction use the same TeX installation. The PDF supplied with the release has 16 pages.
 
-Release PDF SHA-256: `5d42a562efcb288f291dc812d14d137c71b00ba7b06e642dfdc9d0f3ef9dfec7`.
+Archived PDF SHA-256: `5d42a562efcb288f291dc812d14d137c71b00ba7b06e642dfdc9d0f3ef9dfec7`.
 
 The finite checks require Ruby with its standard prime library and a C++17 compiler. Each target compares its output to the pinned text in `evidence/`. Run the verifier from a clean extraction. The manifest pins the checkers and expected outputs as well as the paper.
 
@@ -21,3 +21,5 @@ The finite checks require Ruby with its standard prime library and a C++17 compi
 The proof treats Beth’s asymptotic theorem, the stated prime estimates, and the other named published theorems as external mathematical inputs. Finite examples do not establish the asymptotic conclusion.
 
 GitHub’s Markdown renderer recognized all 20 inline mathematical expressions in the candidate README. The 16-page PDF has embedded Type 1 fonts, and the author name, ligatures and accented names were checked in extracted text.
+
+Living PDF with the version DOI in its title block, SHA-256 `7ba4832f6a741fe8c1fe3e4c7a928c8929264641f1770625fbc7f474db16402e`.

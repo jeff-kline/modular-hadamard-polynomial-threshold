@@ -2,7 +2,9 @@
 
 Jeffery Kline
 
-**Status: version 0.1.0, release candidate for mathematical review.** Independent expert review is pending.
+[![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24767841.svg)](https://doi.org/10.5281/zenodo.24767841)
+
+**Status: version 0.1.0 admitted 2026-12-02.** The [immutable tag](https://github.com/jeff-kline/modular-hadamard-polynomial-threshold/releases/tag/v0.1.0) is archived at [version DOI 10.5281/zenodo.24767841](https://doi.org/10.5281/zenodo.24767841). The [concept DOI](https://doi.org/10.5281/zenodo.24767840) identifies all versions. Admission follows the project's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html). Independent expert review is pending. See the [admission record](ADMISSION.md).
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Admission record](ADMISSION.md)
 
@@ -43,4 +45,4 @@ Run `make verify` to reproduce the exact examples and `make paper` to build the 
 
 ## Citation
 
-Jeffery Kline, *A polynomial threshold for two-sided modular Hadamard matrices*, version 0.1.0. See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *A polynomial threshold for two-sided modular Hadamard matrices*, version 0.1.0, [doi:10.5281/zenodo.24767841](https://doi.org/10.5281/zenodo.24767841). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
