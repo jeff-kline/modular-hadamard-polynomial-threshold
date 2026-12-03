@@ -1,6 +1,6 @@
 # Admission record
 
-**Version 0.2.0 is a working draft.** Its proof review, priority comparison and reproducible checks are recorded in this checkout. Public release, archival verification and author sign-off on the final prose are pending.
+**Version 0.2.0 release candidate, 3 December 2026. Current verdict: NOT YET ADMITTED.** The author approved the local freeze with the Marrero–Butson credit in the README. P1 and A1 passed the bounded priority and claim checks. R1 is partial pending public release and archival verification. See the [priority comparison](audit/prior-art.md), [proof review](audit/review.md) and [verification record](VERIFICATION.md).
 
 ## Archived first edition
 

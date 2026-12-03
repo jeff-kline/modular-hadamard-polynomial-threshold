@@ -8,4 +8,4 @@ Version 0.1.0 is the initial release.
 
 2 December 2026 (Chicago). The living repository records the [version DOI](https://doi.org/10.5281/zenodo.24767841), the archive comparison and the Public Work listing. The tag retains its original title block and prepublication metadata. No mathematical statement changed in this update.
 
-3 December 2026 (Chicago). Working draft v0.2.0 strengthens the prescribed-submatrix result for fixed odd moduli from fourth-root to linear side at every sufficiently large admissible order. Section 8 gives the uniform bound, the count of equivalence classes and the comparison with ordinary Hadamard matrices. The classification and its threshold are retained from v0.1.0.
+3 December 2026 (Chicago). Release candidate v0.2.0 strengthens the prescribed-submatrix result for fixed odd moduli from fourth-root to linear side at every sufficiently large admissible order. Section 8 gives the uniform bound, the count of equivalence classes and the comparison with ordinary Hadamard matrices. The classification and its threshold are retained from v0.1.0.

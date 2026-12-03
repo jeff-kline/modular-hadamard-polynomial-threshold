@@ -31,6 +31,6 @@ The additional C++17 executable in `make verify` constructs the sign entries of 
 * At modulus 3 it tests all 16 patterns of side two through orders 3, 57 and 177. The padding has an extra column group, so it also exercises a rectangular repeated block and an odd target.
 * At modulus 15 the starter is the ordinary Paley matrix of order 48, the padding has order 64, and the tensor has order 3072. The weight-one enlargement uses primes 191 and 11, so the increment is 2100 and the final order is 5172. Only 3 divides both the target and the modulus. The increment has exactly one factor of 3 and two factors of 5. Replacing 64 by 79 preserves its residue modulo 15 and fails the required lift modulo 25. The executable checks that distinction as well as the prescribed square and both full Grams.
 
-The 18-page draft PDF built without LaTeX warnings. Its SHA-256 is `fa4b5daa7c5b17ae0105edf076853cabd8ed9de72d4a93106c2b6bbddd7b30a1`. The `make verify` run matched all four pinned outputs.
+The 18-page release candidate built without LaTeX warnings. Its SHA-256 is `8db2a0739110da963b34ac82408c992fb11231efc5c551284fbbc7a364cda3a7`. The `make verify` run matched all four pinned outputs.
 
 After the author's wording edits, GitHub’s renderer recognized all 28 README math spans. The rebuilt PDF contains the equivalence convention in the abstract.

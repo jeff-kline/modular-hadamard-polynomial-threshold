@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Working draft of version 0.2.0. The concept DOI identifies the series."
+message: "Release candidate for version 0.2.0. The concept DOI identifies the series."
 title: "A polynomial threshold for two-sided modular Hadamard matrices"
 type: software
 version: 0.2.0
