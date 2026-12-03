@@ -1,0 +1,3 @@
+m=15, order=1706, 1454365 pairs passed in each Gram
+m=15, order=34, 561 pairs passed in each Gram
+m=866442135, seed order=147141507167754478466, half-order classes 866442133 and 866442131 (arithmetic only)

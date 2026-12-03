@@ -1,0 +1,4 @@
+n=348 rows pairs=60378 max_abs_dot=336 flip(0,0)_pair(0,1)=336->338
+n=348 columns pairs=60378 max_abs_dot=336 flip(0,0)_pair(0,1)=336->334
+n=20997 rows pairs=220426506 max_abs_dot=20937 flip(0,0)_pair(0,1)=20937->20939
+n=20997 columns pairs=220426506 max_abs_dot=20937 flip(0,0)_pair(0,1)=20937->20935

@@ -1,0 +1,414 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A polynomial threshold for two-sided modular Hadamard matrices},pdfauthor={Jeffery Kline}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\MH}{\mathcal H}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\title{A polynomial threshold for two-sided modular Hadamard matrices}
+\author{Jeffery Kline}
+\date{2 December 2026\\[3pt]\small Version 0.1.0, preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which orders admit a square matrix of signs whose distinct rows and distinct columns are orthogonal modulo a given integer $M$? Kuperberg proposed an arithmetic test for the usual row condition at prime moduli, and recent work gives the row classification at all large orders for each fixed modulus. We prove a threshold polynomial in $M$, uniform over all moduli, with both conditions. Write $M=2^a m$ with $m$ odd. There is an absolute constant $C$ such that for every $n\ge CM^{212}$, such a matrix of order $n$ exists if and only if $\gcd(4,M)$ divides $n$ and $n$ is a sum of $\gcd(n,4)$ squares modulo $m$. When $a\le1$, $Cm^{93}$ suffices. The column condition is proved even when $n$ shares a prime factor with $M$, where the usual inversion argument does not apply. The constant is effective if the cutoff in Beth's bound on mutually orthogonal Latin squares is effective. For each fixed odd $m$, any prescribed $k$ by $k$ sign pattern occurs as a submatrix of such a matrix at every sufficiently large order $n$ passing the test, provided $k\le c_m n^{1/4}$ for a constant $c_m>0$.
+\end{abstract}
+
+\section{The orders}
+Write $\MH_M(n)$ if there is an $n$ by $n$ matrix $H$ with entries in $\{-1,1\}$ and
+\begin{equation}\label{eq:two}
+ HH\tr\equiv H\tr H\equiv nI_n\pmod M .
+\end{equation}
+The usual definition of a modular Hadamard matrix requires the row identity. When $n$ is a unit modulo $M$, that identity makes $n^{-1}H\tr$ the inverse of $H$ and also gives the column identity. When $n$ is a zero divisor the argument by inversion is unavailable.
+
+\begin{theorem}\label{th:main}
+There is an absolute $C$ with the following property. Write $M=2^am$, $m$ odd. For every $n\ge CM^{212}$,
+\[
+ \MH_M(n)\quad\Longleftrightarrow\quad
+ \gcd(4,M)\mid n\quad\text{and}\quad
+ n\equiv\sum_{i=1}^{\gcd(n,4)}x_i^2\pmod m
+ \quad\text{for some integers }x_i .
+\]
+For $a\le1$ the same equivalence holds for $n\ge Cm^{93}$. At odd orders and odd moduli $Cm^{55}$ suffices.
+\end{theorem}
+
+For example, modulo $45$ every multiple of four passes the arithmetic test. An odd order must have a square root modulo both $5$ and $9$. At an order $2\bmod4$, divisibility by $3$ but not by $9$ rules out a matrix, regardless of size. At the prime $5$ every residue is a sum of two squares. The theorem gives a witness at each sufficiently large order that survives these tests.
+
+\paragraph{Earlier results.}
+Marrero and Butson \cite{mb} introduced modular Hadamard matrices. Lee and Szöllősi classified the orders modulo five using direct sums of designs \cite{ls}. Kuperberg proposed the eventual prime-modulus criterion and proved cases of it \cite{kuperberg}. Kline used complements of projective geometries and normalized cores to prove the prime criterion for $p\not\equiv1\bmod8$ and to give results at composite moduli \cite{kline}. Lee and Szöllősi had used the complement of $\mathrm{PG}(2,9)$ modulo five. The plane and core in Lemma~\ref{lem:splice} are exactly this construction. Here the choice of order of the core also controls every auxiliary prime of an enlargement increment.
+
+The manuscript \cite{andres} gives the square-count criterion in arithmetic progressions at every odd modulus and pointwise for several classes, including moduli having at most two distinct prime factors. Its necessity argument, affine nets and Paley--Frobenius construction enter below. Marosi gives a fixed-modulus theorem at multiples of four, an odd-order classification, and propagation in occupied twice-odd classes \cite{marosi}. Combined with the progression starters in \cite{andres}, the last result gives the qualitative row-Gram classification. The present assertion bounds the pointwise threshold uniformly in $M$ and constructs both Grams. Yum proves both identities at every multiple of four for modulus $256$ and exhibits an order-$256$ example separating the two identities \cite{yum}. Yum's two-field character matrix and sparse weighing enlargement \cite{yum} supply the increment. We use a form that preserves the entire preceding matrix and both Grams.
+
+\paragraph{Proof outline.}
+The arithmetic criterion for a twice-odd order is local at each prime power. To realize all local choices in one matrix we need four types of seed, with prescribed quadratic characters at $3$ and $5$. Two are elementary. The plane--core construction gives a seed of order $2v$ with $v\equiv-2\bmod m$. Marosi's identity multiplier changes its half-order to $-4\bmod m$. The four seeds let us apply a single finite-field construction and then increase the order by a fixed increment, retaining a submatrix that permits the next increase. The larger exponent $212$ enters only for moduli divisible by four, treated in Appendix~\ref{sec:four}. Section~\ref{sec:conseq} uses this persistence to prescribe a square submatrix at each sufficiently large admissible order.
+
+\section{Necessary conditions}
+For $p^e\parallel m$, write $v_p(n)$ for the $p$-adic valuation. At an odd order a square modulo $p^e$ means either zero or a residue of even valuation whose unit part is square modulo $p$. At a twice-odd order the two-square criterion says precisely
+\begin{equation}\label{eq:inert}
+ p\equiv3\bmod4,\ p^e\parallel m,\ v_p(n)<e\quad\Longrightarrow\quad v_p(n)\text{ is even}.
+\end{equation}
+Indeed at such a prime, divisibility of $x^2+y^2$ by $p$ forces $p\mid x,y$. Every unit is a sum of two squares modulo $p$ because the set of squares and its translate reflected about the target each have $(p+1)/2$ elements. A nonzero coordinate lifts by Hensel's lemma. At $p\equiv1\bmod4$, factor $x^2+y^2$ into two linear forms using a square root of $-1$ modulo $p^e$, and prescribe their values to be $1,n$. Chinese remaindering combines the coordinates. Four squares suffice at every residue.
+
+We recall the matrix obstruction from \cite{andres}. When $v=v_p(n)<e$, put $u=n/p^v$ and write $HH\tr=p^v B$. Then $B\equiv uI\bmod p^{e-v}$ and $\det B$ is a unit at $p$. The determinant identity for odd $n$ shows $nv$ is even. Dividing by $p^{nv}$ shows that $u^n$ is square modulo $p$, hence so is $u$. This proves the odd-order necessity, including singular orders.
+
+If $n\equiv2\bmod4$, suppose $p\equiv3\bmod4$ and $v<e$ is odd. Put $b=p^v$ and $D=H\bmod b$. Over $\ZZ/b$, $\operatorname{im}D\tr=\ker D$. The inclusion follows from $DD\tr=0$. For the reverse, lift $x\in\ker D$ to $X$ with $HX=bz$. Then
+$HH\tr\operatorname{adj}(B)z=H\det(B)X$.
+The matrix $H$ is nonsingular over the rationals, so cancellation and reduction modulo $b$ prove the inclusion. This kernel is totally isotropic. Average the quadratic exponential sum over translations by $D\tr y$, for $y\in(\ZZ/b)^n$. Character orthogonality leaves precisely the vectors in $\ker D$, since $2$ is a unit. Hence $G(b)^n=|\ker D|>0$ for $G(b)=\sum_{x\bmod b}\exp(2\pi i x^2/b)$. But $G(p^v)^2=-p^v$ for odd $v$ at these primes, and $n/2$ is odd. This proves \eqref{eq:inert}.
+
+For $M$ even, odd $n>1$ is impossible by parity of each off-diagonal dot. At even $n$ every such dot is already even in both orientations, so $\MH_{2m}(n)$ and $\MH_m(n)$ are equivalent. If $4\mid M$, normalize the first row to ones. Each other row has $n/2\bmod2$ negative signs. The dot of two such rows is $n-2(u+v)+4w$, where $u,v$ are their negative counts and $w$ counts their common negatives. Thus $4\mid n$ for $n>2$.
+
+\section{Enlargement at an odd modulus}\label{sec:mark}
+Throughout Sections~\ref{sec:mark}--\ref{sec:conseq}, $m\ge3$ is odd. We write $J$ for an all-ones matrix of the indicated size. An \emph{embedded weighing matrix} of weight $w$ and side $s$ is a choice of $s$ rows and $s$ columns on which the signs agree, at its nonzero entries, with a $\{0,1,-1\}$-matrix $U$ satisfying $UU\tr=U\tr U=wI$. We call it a mark. A marked order always refers to a two-sided witness of that order carrying the specified mark.
+
+\begin{lemma}[Two-sided extension of Yum's sparse weighing enlargement {\cite{yum}}]\label{lem:increment}
+For primes $a,b\equiv3\bmod4$ with $ab\equiv1\bmod m$, an order $h\equiv w(b+1)\bmod m$ carrying this mark can be enlarged by $s(ab-1)$. Both Grams and a copy of the entire original sign matrix are retained, with the scalar on each Gram equal to the new order modulo $m$.
+\end{lemma}
+\begin{proof}
+Let $C_p(x,y)=\chi_p(y-x)$ with $\chi_p(0)=0$. Then $C_p\tr=-C_p$, $C_pJ=0$ and $C_pC_p\tr=pI-J$. Yum's matrix
+\[
+ W=I+C_a\otimes J_b+I_a\otimes C_b
+\]
+has diagonal entries and line sums one. If the first coordinates differ, the $C_a$ term determines the sign. If they agree, the corresponding block is $I_b+C_b$. The two skew terms of $W-I$ have product zero in either order because $J_b C_b=C_bJ_b=0$. Squaring gives
+\[
+  WW\tr=W\tr W=(b+1)I+(ab-1)I_a\otimes J_b-bJ_{ab}.
+\]
+
+Reorder rows and columns separately so the selected indices come first, and call the selected sign square $B$. Write $r=ab$, and use $J_r$ in the replicated blocks. Replace $B_{i\ell}$ by
+\[
+ K_{i\ell}=U_{i\ell}W+(B_{i\ell}-U_{i\ell})J_r.
+\]
+When $U_{i\ell}$ is nonzero it equals $B_{i\ell}$, so each block consists of signs. Entries meeting just one selected index become constant vectors of length $r$. Entries meeting neither index stay scalar.
+
+Compare the Gram block for selected rows $i,j$ with their original dot multiplied by $J_r$. Modulo $m$, one has $J_r^2=J_r$ and $WJ_r=J_r W\tr=J_r$. For one selected column group $\ell$ the difference is therefore
+\[
+ K_{i\ell}K_{j\ell}\tr-B_{i\ell}B_{j\ell}J_r
+ \equiv U_{i\ell}U_{j\ell}(WW\tr-J_r).
+\]
+Unselected columns contribute no difference. Summing over $\ell$ leaves zero when $i\ne j$, since $UU\tr=wI$. When $i=j$, the new block is
+\[
+ hJ_r+w(b+1)(I_r-J_r)\equiv hI_r.
+\]
+If only one row is selected, the line sums of $W$ and $J_r$ give the old dot modulo $m$. For two unselected rows each repeated contribution gains the factor $r\equiv1$. The new order is $h+s(r-1)\equiv h$. This proves the row identity. The column calculation replaces $W,U$ by their transposes and uses $U\tr U=wI$.
+
+Finally choose the same internal coordinate in each selected row and column group. The corresponding entry of every $K_{i\ell}$ equals $B_{i\ell}$ because $W$ has diagonal one. Together with the unselected indices these coordinates recover the entire old matrix, including its mark for the next step.
+\end{proof}
+
+Here are the prime bounds and coprimality choices used below. The notation $\ll_\eps$ permits a constant depending on fixed $\eps>0$. When finitely many such bounds are multiplied, divide the desired slack among them.
+
+\begin{lemma}\label{lem:period}
+For a target $n$ and any squarefree divisor $\rho$ of $\rad(m)$, there is a calibrated mark and an increment $D=s(ab-1)$ with
+\[
+ 4m\mid D,\qquad D\ll_\eps m^{10+\eps}\rho^5,\qquad
+ v_p(D)=v_p(m)\quad(p\mid\rho).
+\]
+The side $s$ is dyadic and $s\ll_\eps m^\eps$.
+\end{lemma}
+\begin{proof}
+Choose $w$ avoiding $0,n$ at each prime dividing $m$. If $r=\omega(m)$, inclusion-exclusion in an interval of length $X$ gives error at most $3^r$ from the expected count. The density is at least $1/(2r+1)$, since the $i$th odd prime divisor is at least $2i+1$. As $m\ge(r+1)!$, one can take $w\ll_\eps m^\eps$. Read the binary digits of $w$ starting with $[1]$. For each next digit tensor with the symmetric order-two Hadamard, then, for digit one, replace $V$ by $\left(\begin{smallmatrix}V&I\\I&-V\end{smallmatrix}\right)$. This constructs $U$ of side $s\le w^2$. Take $b\equiv n/w-1\bmod m$ and $ab\equiv1+m\bmod m\rho$, with both primes $3\bmod4$. These classes are reduced, and Xylouris's least-prime bound \cite{xyl} gives $b\ll m^5$, $a\ll(m\rho)^5$. At each $p\mid\rho$, $(ab-1)/m\equiv1\bmod p$.
+\end{proof}
+
+We use two elementary choices several times. Write $E$ for the largest divisor of $D$ coprime to $m$, which includes the full power of two in $D$. For $t$ odd external primes (primes dividing $E$), excluding one residue apiece from a progression with invertible step costs $O((t+1)2^t)$ consecutive trials by inclusion-exclusion. The step need only be invertible at the primes where exclusions are made. Since $D$ is bounded by a fixed polynomial in $m$, this cost is $O_\eps(m^\eps)$ by the factorial bound. To choose a prime in a reduced class modulo $m$ above $T$ and coprime to $D$, take more than $\log_2 D$ different odd lifts of that class with representatives above $T$ in a dyadic multiple of $2m$ of size $O(T+m(1+\log D))$. They are reduced, their least primes are distinct, and one avoids $D$. The prime obtained is $O((T+m(1+\log D))^5)$. The argument also applies with an initial modulus $4m$.
+
+\begin{lemma}\label{lem:pad}
+Suppose $\rad(\gcd(n,m))\mid\rho$. A marked order $h$ with $4h\equiv n\bmod m$ and $\gcd(h,E)\mid n$ reaches $n$ when $n\ge hD$.
+\end{lemma}
+\begin{proof}
+Choose $j\equiv4\bmod m$ and $hj\equiv n\bmod D$. At $p\mid\gcd(m,n)$ the first congruence suffices by Lemma~\ref{lem:period}. At $p\mid m$ with $p\nmid n$, invert $h$ modulo the full $p$-part of $D$; the solution reduces to $4$ modulo the $p$-part of $m$. At the primes of $E$ the gcd hypothesis is exactly solvability. Thus $1\le j\le D$ is possible. The tensor with $J_j-2I$ is two-sided because $(J_j-2I)^2=4I+(j-4)J\equiv jI$. In a block it retains the whole marked factor, up to an overall sign we may choose. Apply Lemma~\ref{lem:increment} $(n-hj)/D$ times.
+\end{proof}
+
+\section{Square factors and prescribed signs}\label{sec:nets}
+Let $z^2$ points admit $k$ partitions into $z$ blocks of size $z$, with a block of one partition meeting each block of another in one point. Write $L_i$ for the indicator matrix of two points belonging to the same block of partition $i$, and $T=\sum L_i$. Distinct points agree in at most one partition. Thus $F=J-2T+2kI$ is a symmetric sign matrix. Since $L_i^2=zL_i$ and $L_iL_j=J$ for $i\ne j$,
+\begin{equation}\label{eq:net}
+ F^2=4k^2I+4(z-2k)T+(z-2k)^2J.
+\end{equation}
+In particular $2k\equiv z\bmod m$ gives $\MH_m(z^2)$. This is the affine-net construction in \cite{andres}.
+
+\begin{lemma}\label{lem:nets}
+For any $y\bmod m$ one can take $z\equiv y\bmod m$ odd, coprime to $E$, with $z\ll m^{14.8}$, and construct a two-sided factor of order $z^2$. For a unit $r\bmod m$ and a specified $d$ by $d$ sign pattern one can instead use a prime $P\equiv r\bmod m$, $P\nmid D$, and obtain a factor of order $P^2$ containing the pattern. One may take
+\[
+ P\ll \big(d^2+m(1+\log D)\big)^5 .
+\]
+\end{lemma}
+\begin{proof}
+Beth's bound gives at least $m$ mutually orthogonal Latin squares of order $z$ once $z\ge C_0m^{14.8}$, after enlarging an absolute $C_0$ \cite{beth,bw}. In the desired odd progression start at that bound and exclude the odd prime divisors of $E$ as above. The additional length is $O_\eps(m^{1+\eps})$. Symbol classes of orthogonal Latin squares, together with the row and column partitions, give the required partitions. Choose $1\le k\le m$ with $2k\equiv z\bmod m$ and apply \eqref{eq:net}.
+
+For the prime-field factor take $P>2d^2+m$ from the preceding prime estimate. Choose rows $(i,0)$ and columns $((d+1)(j+1),1)$ in $\FF_P^2$ for $0\le i,j<d$. The $d^2$ horizontal differences are distinct positive integers below $P$. Their inverses are distinct slopes. For each negative prescribed sign include its slope, and for each positive sign omit it. Complete to $k$ slopes with $d^2\le k\le P-d^2$ and $2k\equiv P\bmod m$. The slope partitions give precisely the prescribed block in \eqref{eq:net}.
+\end{proof}
+
+If $n\equiv x^2\bmod m$, take $\rho=\rad(m)$, $z\equiv x/2\bmod m$, and $P\equiv1\bmod m$ carrying the mark of side $s$ (fill its zero cells arbitrarily). The product order $h=z^2P^2$ satisfies the padding lemma. Its threshold $hD\ll_\eps m^{54.6+\eps}$ proves the square branch, in every parity. For unit squares take $\rho=1$ and use just $P\equiv x/2\bmod m$. This gives the effective bound $O_\eps(m^{20+\eps})$.
+
+\section{The two signs at 3 and 5}\label{sec:splice}
+All moduli in this section are odd. We construct small seeds whose half-orders are units at $m$ and at the external primes.
+
+\begin{lemma}\label{lem:splice}
+For an increment as in Lemma~\ref{lem:period}, each of $1,2,-2,-4\bmod m$ is the residue of an odd $v$ coprime to $mE$ with $\MH_m(2v)$. All four choices satisfy $v\ll_\eps m^{27+\eps}$.
+\end{lemma}
+\begin{proof}
+Choose a prime $z\equiv-1\bmod m$, $z\equiv1\bmod4$ avoiding $D$ by the dyadic lifts above. Then $z\ll_\eps m^{5+\eps}$. Let $L$ denote the point-line incidence matrix of the projective plane of order $z$, and put $V=z^2+z+1$, $A=J-2L$. Points and lines both have incidence number $z+1$ and distinct pairs have one common incidence. Thus the line sums and off-diagonal dots in either orientation of $A$ are, respectively,
+\[
+ V-2(z+1)\equiv1,\qquad V-4z\equiv5\pmod m.
+\]
+Take a multiple of four $N\equiv-4\bmod m$ carrying a two-sided witness, to be chosen below. Normalize its first row and column and remove them. The resulting core $B$ has all row and column sums $-1$ and off-diagonal dots $-1$ modulo $m$. Kline's projective-plane complement and core direct sum \cite{kline}, in the design construction of Lee--Szöllősi and Kuperberg, is
+\[
+ H_0=\begin{pmatrix}A&J\\J&B\end{pmatrix}.
+\]
+The three off-diagonal row products are $5+(N-1)$, $V-1$ and $1-1$ modulo $m$. Each vanishes, as do the column products. Its order is $z(z+1)+N\equiv-4\bmod m$ and is $2\bmod4$, since $z\equiv1\bmod4$.
+
+To control the other prime divisors of this order, choose a prime $\ell\equiv3\bmod4$, $\ell\equiv-2$ modulo the odd part of $z+1$. This modulus contains $m$, and $\ell\ll_\eps m^{25+\eps}$. Tensor the ordinary Paley matrix of order $\ell+1$ with $J_j-2I$ for $j\equiv4\bmod m$. This gives $N=(\ell+1)j$. If an odd prime of $E$ divides $\ell+1$, it divides neither $z$ nor $z+1$. At any other odd prime of $E$, the expression $z(z+1)+(\ell+1)j$ forbids one class of $j$. The exclusion estimate gives $j\ll_\eps m^{1+\eps}$. Hence $H_0$ has odd half-order $v\equiv-2\bmod m$, coprime to $mE$ and $\ll_\eps m^{26+\eps}$.
+
+For the fourth class take positive odd $u\equiv2\bmod m$ coprime to $E$ by the same exclusion, so $u\ll_\eps m^{1+\eps}$. Let $S$ be a skew signed permutation of order $2v$ with $S^2=-I$. Marosi's identity multiplier \cite{marosi} takes the form
+\[
+ T=(J_u-I_u)\otimes I_{2v}+I_u\otimes S .
+\]
+Both Grams of $T$ equal $((u-2)J_u+2I_u)\otimes I_{2v}\equiv uI$. The matrix $T(I_u\otimes H_0)$ has blocks $H_0$ and $SH_0$, so it is a sign matrix with the required two Grams at order $2uv$. Its half-order is $-4\bmod m$. For the first two classes use the ordinary order-two matrix and $J_{2u}-2I$.
+\end{proof}
+
+\section{Realizing the admissible orders}\label{sec:realize}
+Suppose $n\equiv2\bmod4$ satisfies \eqref{eq:inert}. Our aim is a representation
+\begin{equation}\label{eq:local}
+ n\equiv8v(t^2+1)y^2\bmod m,\qquad (t,m)=1 .
+\end{equation}
+At an unsaturated component $p^e$ of even valuation $2d$, we need the character of $8v(t^2+1)$ to match that of $n/p^{2d}$ modulo $p$. For $p\ge7$ there is a suitable nonzero $t$ for either character. Indeed $\sum_t\chi(t^2+1)=-1$ by counting $(u-t)(u+t)=1$. Removing $t=0$ and at most two roots of $t^2=-1$ leaves both signs. Set $t=1$ at $3$ and at unit targets at $5$. The characters of $8v(t^2+1)=16v$ at these primes are precisely the characters of $v$. All four assignments occur:
+\[
+\begin{array}{c|rrrr}
+ v\bmod m & 1 &2 &-2 &-4\\ \hline
+ \chi_3 &+&-&+&-\\
+ \chi_5 &+&-&-&+
+\end{array}
+\]
+Each row imposes a condition only when its prime divides $m$ and the target requires the sign. Use the resulting $v$ from Lemma~\ref{lem:splice}. Lift the unit square root of $(n/p^{2d})/[8v(t^2+1)]$ modulo $p^{e-2d}$ and multiply it by $p^d$ to obtain $y$. At any singular split prime, including a saturated one, we can instead take $y=1$ and lift $t^2=n/(8v)-1$ from a square root of $-1$. At any other saturated component take $y=0,t=1$. These choices cover all components by \eqref{eq:inert}. Choose a prime $t\equiv3\bmod4$ in the prescribed class modulo $m$, with $t\ll m^5$.
+
+\begin{lemma}[Paley--Frobenius enlargement, {\cite{andres}}]\label{lem:frob}
+With these parameters there is a two-sided factor of order $g$ with
+\[
+  g\equiv2v(t^2+1)\bmod m,\qquad (g,E)=2,\qquad
+  g\ll_\eps vm^{11+\eps}.
+\]
+\end{lemma}
+\begin{proof}
+For the two-sided seed $H$ of order $2v$ take the symmetric Paley conference matrix $C$ on $\FF_{t^2}\cup\{\infty\}$. Its diagonal is zero, its border entries are one, and its finite off-diagonal entries are $\chi(y-x)$ for the quadratic character of $\FF_{t^2}$. Since $-1$ is a square, it is symmetric. The zero character sum and $\sum_z\chi(z-x)\chi(z-y)=-1$ for $x\ne y$ give $C^2=t^2I$. With the skew signed permutation $S$ of Lemma~\ref{lem:splice}, put
+\[
+ A=C\otimes I_{2v}+I_{t^2+1}\otimes S,\qquad
+ K=A(I_{t^2+1}\otimes H).
+\]
+The cross terms in each Gram of $A$ cancel because $S\tr=-S$, so $AA\tr=A\tr A=(t^2+1)I$. The diagonal blocks of $K$ are $SH$ and its off-diagonal blocks are $\pm H$. Thus $K$ has signs and both Grams are $2v(t^2+1)I$ modulo $m$.
+
+The involution $x\mapsto x^t$ preserves $\chi$, fixes $\infty$ and fixes the $t$ elements of $\FF_t$. Acting on the first coordinate of rows and columns simultaneously, it preserves $K$. It fixes $2v(t+1)$ indices and exchanges the indices of $vt(t-1)$ pairs. Label each moving pair by $0,1$. In a block between moving pairs the sign depends only on whether the labels are equal. If just one index belongs to a moving pair the sign is constant in its label.
+
+Give every moving pair a common label set of size $2+mk$, with $k$ positive and odd, and retain these entry rules. To compare a pair of rows, choose two labels containing all moving labels used by those rows, adding arbitrary labels if necessary. Restricting all column orbits to these two labels recovers the original dot in $K$, after renaming the labels $0,1$. In each moving column orbit, each of the $mk$ other labels gives the same product because it differs from both chosen labels. Thus the dot changes by a multiple of $m$. This reasoning also applies to a pair of columns. There are $vt(t-1)$ moving pairs, so the new order is
+\[
+ g=v\big[2(t^2+1)+mk\,t(t-1)\big].
+\]
+It is $2v(t^2+1)$ modulo $m$ and $2$ modulo four, since $t\equiv3\bmod4$ and $m,k,v$ are odd.
+At each odd prime dividing $E$, the bracket excludes at most one class for $k$. If its coefficient vanishes there, $t$ is $0$ or $1$ and the bracket is $2$ or $4$. Choose $k\ll_\eps m^\eps$ by the exclusion bound.
+\end{proof}
+
+With $\rho=\rad(m)$, take $z_0\equiv y\bmod m$ from Lemma~\ref{lem:nets} and append the neutral marked affine factor $P\equiv1\bmod m$. Then $h=gz_0^2P^2$, $4h\equiv n\bmod m$ and $(h,E)=2$. Lemma~\ref{lem:pad} completes the twice-odd branch. The exponents in $hD$ are, respectively, $27$ for the half-order, $11$ for Frobenius enlargement, $29.6$ for the singular square, $10$ for the marked square and $15$ for the increment. Their sum is $92.6$. Taking total slack below $0.4$ gives $Cm^{93}$.
+
+For clarity, at $4\mid n$ and odd $m$ there is a shorter ordinary Paley starter. Choose $e\in\{1,2\}$ with $e\ne n/4\bmod3$ if $3\mid m$. Choose a unit $r\bmod m$ with $4er^2\ne n\bmod p$ for all $p\mid m$; there are at least two unit squares at $p\ge5$. A prime $\ell\equiv n/(4er^2)-1\bmod m$, chosen $3\bmod8$ if $e=1$ and $1\bmod4$ if $e=2$, yields an ordinary Paley order $g=e(\ell+1)\ll m^5$. Thus $v_2(g)=2$ and $4gr^2\equiv n\bmod m$. Use Lemma~\ref{lem:period} with $\rho=\rad(\gcd(m,n))$, also requiring $ab\ne1\bmod q$ at odd $q\mid g$ outside $m$. This costs at most one further excluded nonzero class for $a$ per $q$ (none if $q=b$). The product of $\rho$ and these new primes is at most $g$, because all primes of $\rho$ divide $g$. The outer prime has size $\ll(mg)^5$ and $D\ll_\eps m^{10+\eps}g^5$. A marked $P\equiv r\bmod m$ gives $h=gP^2$, $(h,E)=4$. Lemma~\ref{lem:pad} gives $hD\ll_\eps m^{20+\eps}g^6\ll_\eps m^{50+\eps}$.
+
+The odd square branch of Section~\ref{sec:nets} and these two constructions prove Theorem~\ref{th:main} for odd moduli. The parity reduction in Section~2 proves it for twice an odd modulus. For $4\mid M$, Appendix~\ref{sec:four} supplies every sufficiently large multiple of four. The cases $M=1,2$ follow directly from parity.
+
+\section{Constructive bounds and prescribed entries}\label{sec:conseq}
+\begin{proposition}\label{th:unit}
+Suppose $n\equiv2\bmod4$, and no prime $p\equiv3\bmod4$ divides both $n$ and the odd modulus $m$. Write $\rho=\rad(\gcd(m,n))$. For every fixed $\eps>0$ there is an effective threshold
+\[
+ C_\eps m^{58+\eps}\rho^5
+\]
+above which a witness can be constructed deterministically in time polynomial in the numerical parameters $n,m$. In particular the exponent is $58+\eps$ when $(n,m)=1$.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:local}, use $y=1$ at every singular component, all of which are split. In the remaining components $y$ is a unit. Thus a prime $P\equiv y\bmod m$ can carry the mark itself. The factor of order $z_0^2$ disappears. Use precisely $\rho$ in Lemma~\ref{lem:period}. The order $h=gP^2$ has $(h,E)=2$ and $4h\equiv n\bmod m$. Lemma~\ref{lem:pad} applies even when $D/m$ and $m$ are not coprime. The exponent in $hD$ is $27+11+10+10=58$, in addition to $\rho^5$ and the chosen slack.
+
+Trial division, searches in arithmetic progressions and finite residue scans all run in time polynomial in their numerical bounds. Prime-field planes are explicit. A quadratic extension can be built by finding a nonresidue by enumeration. Tensor products, permutations and at most $n$ enlargements produce the sign array. All intermediate sizes are polynomial in $m,n$; producing the output itself takes at least $n^2$ entry writes.
+\end{proof}
+
+There is also an effective alternative for arbitrary singular orders, if the exponent may depend on $\omega(m)$. In the square factor for $y$, put $c_p=p^{\min(v_p(y),e)}$ for each prime $p\mid\gcd(y,m)$, with $p^e\parallel m$, interpreting a saturated component as $c_p=p^e$. Choose a prime $Q>m$, $Q\equiv2\bmod m$, $Q\nmid D$, with $Q\ll_\eps m^{5+\eps}$. For each $c=c_p$ use the product ring $\FF_c\times\FF_Q$ of size $z=cQ$. Pair the $c$ elements of the first field with distinct elements of the second. The $c$ resulting slopes differ by units, so two lines of different chosen slopes meet once. Equation~\eqref{eq:net} applies with $k=c$ because $z\equiv2c\bmod m$. The product of these square factors has order $b^2$, $b=\prod_p c_pQ$ (empty product one). Choose a unit $r$ with $br\equiv y\bmod m$: divide by the common valuation at each unsaturated prime, and choose any unit at saturation. The marked prime in class $r$ completes the square factor. Here $\prod c_p\le m$, so this gives the effective threshold $m^{O(1+\omega(m))}$ for the whole odd-modulus spectrum. The field and slope constructions can be carried out by exhaustive searches polynomial in the field orders. This argument avoids Beth's theorem.
+
+In the bound with a single exponent $93$, $C$ is absolute. It is effective if Beth's uniform cutoff for the supply of Latin squares is effective. We use its asymptotic form and do not extract that cutoff. For fixed $m$ one can nevertheless compute a threshold: for each required class enumerate candidate net orders in increasing order and the finite systems of Latin squares at each order, stopping at the first successful net. Beth guarantees termination. Take the maximum of the resulting starter bounds over the finitely many target classes. This gives no numerical uniform constant. The bound in Appendix~\ref{sec:four} is effective independently of Beth.
+
+Wallis and Craigen embed prescribed sign matrices in ordinary Hadamard matrices of a suitable order \cite{wallis,craigen}. Here the order of the modular host may be prescribed as well.
+
+\begin{corollary}\label{th:pattern}
+Fix an odd modulus $m$. For every sufficiently large admissible $n$ and every prescribed $k$ by $k$ sign matrix with $k\le c_m n^{1/4}$, there is a witness at order $n$ having that submatrix. The rows and columns may be selected independently. Uniformly in $m\ge3$, it suffices that $n$ be admissible and
+\[
+ n\ge C m^{83}(m+k^2)^{10}.
+\]
+\end{corollary}
+\begin{proof}
+Prescribe a square of side $s+k$ in the marked prime-field factor. Put the weighing mark and the desired pattern in disjoint diagonal squares; fill the remaining entries arbitrarily. Every tensor step keeps a block with that pattern after a possible overall sign choice. Lemma~\ref{lem:increment} recovers the entire old matrix after each use. For fixed $m$, all other choices can be fixed for each of the finitely many classes modulo $4m$. The prime number theorem in a fixed reduced progression gives a permissible $P=O_m(1+k^2)$, above the slope cutoff and avoiding the fixed increment. Padding and enlargement therefore work above $C_m(1+k^4)$.
+
+Uniformly use Lemma~\ref{lem:nets} with $d=s+k$. Before multiplying by $P^2$, the largest exponent in the starter times the increment is $27+11+29.6+15=82.6$. In the four-divisible construction $gD\ll_\eps m^{40+\eps}$. Since $s\ll_\eps m^\eps$ and $D$ is polynomial in $m$, $P^2\ll_\eps m^\eps(m+k^2)^{10}$. Absorb the total slack in $0.4$. The case $m=1$ permits every sign pattern directly.
+\end{proof}
+
+\paragraph{Counting witnesses.}
+For each fixed odd $m$, every sufficiently large admissible order $n$ has at least $2^{b_m\sqrt n}$ inequivalent two-sided witnesses, for some $b_m>0$. Equivalence allows independent signed permutations of rows and columns and transposition. To see this, choose $k=\lfloor c_m n^{1/4}\rfloor$ from Corollary~\ref{th:pattern}. All $2^{k^2}$ sign patterns occur. A single equivalence class yields at most $2(2n)^{2k}$ ordered patterns: select and order the rows and columns, choose their signs, and allow a transpose. The base-two logarithm of the number of classes is at least $k^2-2k\log_2(2n)-1$, which exceeds $b_m\sqrt n$ for all sufficiently large $n$.
+
+For unit squares the conditional exponent can also be made explicit. Under Dirichlet GRH, the least prime in a reduced class modulo $q>3$ is bounded by $(\varphi(q)\log q)^2$ \cite{lls}. Put $r=\omega(m)$,
+\[
+ W=\min\{m,\,2(2r+1)3^r\},\quad S=W^2,\quad T=2S^2+m,\quad
+ A=(4m\log(4m))^2,\quad B=SA^2 .
+\]
+Let $K$ be the least dyadic multiple of $2m$ exceeding $T+2m(2+\lceil\log_2 B\rceil)$. In the unit-square proof take $\rho=1$. Then $s\le S$, $a,b\le A$ and $D\le B$. The odd lifts of the required affine class between $T$ and $K$ give more than $\log_2 B$ distinct least primes. One avoids $D$ and is bounded by $(K\log K)^2$. Hence $\lceil B(K\log K)^4\rceil$ is sufficient. It is $O_\eps(m^{8+\eps})$, since $S\ll_\eps m^\eps$.
+
+The finite exceptions give a lower bound on the true threshold. For odd $m\ge5$, the order $n=2m-4$ is $2\bmod4$, lies below $2m$, and is a unit modulo $m$. Every off-diagonal dot would be an even multiple of $m$ of magnitude less than $2m$, hence zero. Three mutually orthogonal sign rows force $4\mid n$, a contradiction. Thus the least twice-odd cutoff is at least $2m-3$. At odd orders, Kuperberg's Theorem~6.1 applies to every modular Hadamard matrix of odd order $n<3m$ with $(n,m)=1$. For odd $m>1$, the order $2m+1$ satisfies both hypotheses. The specialization after the theorem requires $m^2+(m+1)^2$ to be a perfect square \cite[Theorem~6.1 and p.~14 of the arXiv version]{kuperberg}. When $m\equiv1\bmod3$ it equals $2\bmod3$, although $n\equiv1\bmod m$ is admissible. The odd-order cutoff is at least $2m+2$ on this infinite family. At multiples of four, any individual failure of modular existence would rule out an ordinary Hadamard matrix at that order.
+
+As a finite check of the splice, modulo $15$ take $z=29$, $\ell=43$, $j=19$. The plane has $871$ points, the core has side $835$, and the resulting matrix has order $1706$. Its half-order $853$ is $-2\bmod15$. Direct calculation of all $1{,}454{,}365$ unordered off-diagonal products in each Gram gives zero modulo $15$.
+
+\appendix
+\section{The four-divisible bound for arbitrary modulus}\label{sec:four}
+We prove the remaining quantitative input. Its proof uses two marks of different sides. Set $Q=\lcm(4,M)$, and first consider $n=4i$ with $i$ odd. Calculations for the marks take place modulo $Q$.
+
+\subsection{A conference mark in the Xia product}
+Let $q\equiv3\bmod8$ be prime and let $G$ be the additive group of $\FF_{q^2}$. We use the four sets in Xia, Xia, Seberry and Zuo \cite[pp.~76--77, (36) and Theorem~6]{xia}. Their difference-family theorem supplies the autocorrelations. The extraction below also needs the values on one line. We compute them directly from (36), following the observation in Marosi's Xia blueprint \cite{marosi}.
+
+\begin{lemma}\label{lem:halfline}
+There are four functions $T_j:G\to\{0,\pm1\}$ whose vector $T(x)$ is a signed coordinate vector at each $x$ and for which
+\[
+ \sum_j T_jT_j^*=q^2[0]
+\]
+in the additive group ring, where star reverses the argument. On some line $\FF_q z$, the values at zero, at nonzero square multiples of $z$, and at nonsquare multiples of $z$ occupy three distinct coordinates. Each value is constant on its indicated part of the line.
+\end{lemma}
+\begin{proof}
+Write $q=8r+3$. In the notation of (36), $C_0,\ldots,C_7$ partition the nonzero field elements into unions of half-lines. A half-line consists of the nonzero square multiples of one vector. Its negative is the complementary half of the same line, since $-1$ is a nonsquare. The index relation on p.~76 gives $C_{j+4}=-C_j$ for $0\le j<4$. Thus $Q_j=C_j\cup C_{j+4}$ is a union of whole punctured lines. Let $H_j$ be the union of the $r$ lines selected in $Q_j$ by the index set $I_j$ of (36). Pairing the two halves of each such line writes (36) as
+\[
+\begin{aligned}
+ D_0&=H_3\cup C_0\cup C_1\cup C_2,\\
+ D_1&=H_0\cup(Q_1\setminus H_1)\cup H_2\cup C_3,\\
+ D_2&=H_1\cup C_2\cup C_3\cup C_4,\\
+ D_3&=(Q_0\setminus H_0)\cup H_2\cup H_3\cup C_5 .
+\end{aligned}
+\]
+In particular the four restrictions to $Q_0$, in order, are $C_0,H_0,C_4,Q_0\setminus H_0$. Take $z\in C_0$ and put $u=1$ if $z\in H_0$ and $u=0$ otherwise. This bit is constant along the punctured line. Membership in $(D_0,D_1,D_2,D_3)$ on its square and nonsquare halves is therefore
+\[
+ (1,u,0,1-u),\qquad (0,u,1,1-u).
+\]
+Both vectors have weight two and they differ in two places. The origin belongs to none of the sets.
+
+Put $f_i=1-2\mathbf{1}_{D_i}$ and let $W_4$ be the order-four Walsh matrix with first row all ones. Define $T=W_4 f/4$, with $f=(f_0,f_1,f_2,f_3)^{\mathsf T}$. Every point has even membership multiplicity, as observed after Theorem~6 of \cite{xia}. The eight sign vectors of even parity are the four rows of $W_4$ and their negatives. Thus $T(x)$ is a signed coordinate vector. At the origin it is the positive first coordinate. On the two halves the sign vectors are orthogonal to one another and to the all-ones vector. Their transforms occupy two distinct coordinates different from the first.
+
+For a nonzero shift $h$, Theorem~6 gives $|D_i|=q(q-1)/2$ and $\sum_i|D_i\cap(D_i+h)|=q(q-2)$. Hence
+\[
+ \sum_{i,x} f_i(x)f_i(x+h)
+ =4q^2-4\sum_i|D_i|+4q(q-2)=0.
+\]
+At zero the sum is $4q^2$. Since $W_4^{\mathsf T}W_4=4I$, the corresponding sums for $T$ are one quarter as large. This proves the group-ring identity.
+\end{proof}
+
+Suppose now that an ordinary Hadamard matrix of order $4d$ has four by four circulant blocks $N_{jl}$ of odd side $d>1$. Write $\epsilon_1 e_j,\epsilon_2 e_k,e_c$ for the two half-line values and the value at zero from Lemma~\ref{lem:halfline}.
+
+For $g\in G$, $y\in\ZZ/d$, form the four sign functions
+\[
+ F_l(g,y)=\sum_j T_j(g)N_{jl}(y).
+\]
+Since $\sum_l N_{jl}N_{j'l}^*=4d\,\delta_{jj'}[0]$, their summed autocorrelation is $4dq^2[0]$. In the Seberry--Yamada product \cite{sy}, the abelian Goethals--Seidel array gives an ordinary matrix of order $4dq^2$ whose first block is the group-developed matrix of $F_1$ \cite{marosi}. In the $j$th block row some $N_{jl}$ is nonconstant, since otherwise two rows of the original matrix coincide. Move that block to column one, and shift row group $j$ so $N_{j1}/N_{k1}$ is nonconstant. Otherwise every translate of $N_{j1}$ would be proportional to $N_{k1}$; the unit shift would preserve $N_{j1}$ up to sign, which forces constancy at odd length. Choose $y_0,y_1$ where the ratios differ. Change signs of block rows $j,k,c$ to make $\epsilon_1N_{j1}(y_0),\epsilon_2N_{k1}(y_0),N_{c1}(y_0)$ all positive. At $y_1$ the first two values have opposite signs.
+
+In the developed block, select rows $(xz,0)$ and columns $(xz,y_1)$, $x\in\FF_q$. Off the diagonal their signs agree with a common sign times $\chi_q(x'-x)$. Adjoin row $(0,y_1-y_0)$ and column $(0,y_0)$. Both borders are positive, also at field difference zero. Ignore the diagonal signs. The resulting weighing mark $C$ has side $q+1$ and weight $q$, by the character Gram $qI-J$ and the zero character sums. A border sign switch makes $C$ skew, so $I+C$ is an ordinary Hadamard matrix.
+
+\subsection{Choice of the two marks}
+Use $e=2$ or $4$ and a weight $t$ smaller than a constant times $\log(2Q)$. The constraints on $q$ at each odd $p\mid Q$ are
+\begin{equation}\label{eq:exclude}
+ q\ne0,\quad q\ne n,\quad 4q^2\ne en,\quad
+ (n+t)q\ne tn,\quad q\ne-1\ \text{if }p\mid n
+ \qquad(\bmod p).
+\end{equation}
+Except when $3\mid Q$ and $n\equiv1\bmod3$, use $t=1$. Use $e=2$ unless $3\mid Q$ and $n\equiv2\bmod3$, when $e=4$. At $3$ take $q=1$ in both nonexceptional cases. In the exceptional case take $e=2$, $t\equiv q\equiv2\bmod3$. At $5$ the following choices for $q$ meet \eqref{eq:exclude}, with columns indexed by $n\bmod5$:
+\[
+\begin{array}{cc|ccccc}
+e&t\bmod5&0&1&2&3&4\\\hline
+2&1&1&2&3&1&1\\
+2&2&1&2&3&1&1\\
+2&3&1&3&3&1&2\\
+4&1&1&2&1&1&1
+\end{array}
+\]
+For $p\ge7$ with $n\ne0\bmod p$ at most five residues are excluded; if $n+t=0$ its displayed equation has no root. For $p\mid n$ only zero and minus one are excluded, since $p\nmid t$. In the exceptional case choose $t$ prime outside $Q$ in the classes $2,8,11\bmod15$. Their combined prime Chebyshev weight up to $x$ is $(3/8+o(1))x$, and primes dividing $Q$ contribute at most $\log Q$. Hence $t\le(8/3+\delta)\log Q$ for sufficiently large $Q$, for each fixed $\delta>0$. Fixed-modulus prime estimates give effective constants here \cite{bennett}.
+
+Use the binary weighing matrix of weight $t$ and dyadic side $s\le t^2$. Take a prime $q\equiv3\bmod8$ meeting \eqref{eq:exclude}. When $t>1$ also require $q\ge64(s^2+s2^t)$. Pick a prime $P>11$ with
+$P\equiv eiq^{-2}-1\bmod 8Q$. This is a reduced class by \eqref{eq:exclude}. It gives $P\equiv1\bmod4$ for $e=2$ and $P\equiv3\bmod8$ for $e=4$. Marosi's two Paley bases \cite{marosi} have four circulant block rows of odd side $d=(P+1)/e>1$. Thus the marked order above satisfies
+$4dq^2\equiv n\bmod4Q$.
+
+We place a weight-$t$ mark in the off-diagonal support of $C$. One cell suffices for $t=1$. In the other cases sample $s$ rows of $I+C$ with replacement and switch their signs independently. For a prescribed pattern column, each possible host column matches its $t$ specified entries with probability $2^{-t}$. The match indicators for distinct host columns are pairwise independent by orthogonality and the independent row sign at each draw. The number of matches has mean $\mu=(q+1)2^{-t}$ and variance at most $\mu$. The probability that some pattern column has fewer than $2s$ matches or that two chosen rows coincide is at most
+$4s2^t/(q+1)+s(s-1)/(2(q+1))<1$.
+Discard the chosen row indices from each column list and choose distinct matching columns greedily. Signed row switches may be made on the whole starter. This embeds the second pattern off the conference diagonal.
+
+Take an outer prime $a\equiv(n/q-1)^{-1}\bmod Q$. Take an inner prime $b$ with
+\[
+ b\equiv(1+Q)a^{-1}\bmod Q\rad(Q),\qquad
+ b\equiv1\bmod p\quad(p\mid(a+1)(q+1),\ p\text{ odd},\ p\nmid Q).
+\]
+Both are $3\bmod4$ and $b\equiv n/q-1\bmod Q$. Apply Lemma~\ref{lem:increment} with modulus $Q$ (its block computation is valid at every modulus). In each occupied cell of $C$ there is now a signed copy of $W$. On a single $b$-fiber of $W$ the off-diagonal entries agree with $C_b$. A row and a column from another fiber give constant unit borders. Ignoring the diagonal thus gives a weighing mark of side $b+1$ and weight $b$. Taking this same mark at every occupied cell of the weight-$t$ pattern produces a tensor mark of weight $tb$, side $s(b+1)$. The first mark survives. The compulsory increment is $(q+1)(ab-1)$, a multiple of $4Q$.
+
+\subsection{The conductor and the exponent}
+Put $z=(ab-1)/Q$, $x=(q+1)z/4$ and $d'=s(b+1)/4$. Then $(x,d')=1$. Indeed $z\equiv1\bmod\rad(Q)$. If an odd $p\nmid Q$ divided both $z$ and $b+1$, then $a\equiv-1\bmod p$, contrary to $b\equiv1\bmod p$. Also $(q+1)/4$ is odd. Its odd prime factors outside $Q$ have $b\equiv1$ there, and its factors inside $Q$ have $n\ne0$ by \eqref{eq:exclude}, so $b+1\equiv n/q\ne0$. These observations account for every common prime.
+
+Choose $b'\equiv n/(tb)-1\bmod Q$ prime. This reduced class follows from \eqref{eq:exclude}, and $b'\equiv3\bmod4$. Choose $a'_1\equiv(b')^{-1}\bmod Q$ prime and write $y_1=(a'_1b'-1)/Q$. Take a prime $a'_2\equiv a'_1+Qu\bmod Q\rad(y_1)$, choosing at every $p\mid y_1$ a nonzero $u\bmod p$ such that $a'_1+Qu\ne0\bmod p$. If $p\mid Q$ the second condition is automatic; otherwise $p$ is odd. Then $y_2=(a'_2b'-1)/Q$ satisfies $y_2\equiv ub'\ne0\bmod p$, so $(y_1,y_2)=1$.
+
+After the compulsory enlargement we can add $4Qx$, $4Qd'y_1$ or $4Qd'y_2$ repeatedly, in any order. Every integer $N\ge(d'-1)x+d'(y_1-1)y_2$ is a nonnegative combination of $x,d'y_1,d'y_2$. Choose the coefficient of $x$ in $[0,d'-1]$ to match $N\bmod d'$, divide the remainder by $d'$, and choose the coefficient of $y_2$ in $[0,y_1-1]$ to match that quotient modulo $y_1$.
+
+For the size estimate, write $L$ for a least-prime exponent and $\alpha=(8/3)\log2$. All bounds below allow arbitrarily small total positive exponent slack. The prime $q$ has exponent $g=\alpha L$ in $Q$. Indeed its initial CRT modulus is $O(Q)$ and a dyadic refinement of size $O(Q+s^2+s2^t)$ enforces its lower bound. For $t=1$, $g=L$ suffices. Both $P$ and $a$ have exponent $L$. The modulus for $b$ is $O(Q^2(a+1)(q+1))$, giving exponent $B=L(2+L+g)$ for $b$ and $d'$. The sizes entering the conductor are as follows.
+\[
+\begin{array}{ccl}
+\toprule
+\text{quantity}&\text{exponent in }Q&\text{source of the bound}\\
+\midrule
+ d'&B&s(b+1)/4\\
+ x&B+g+L-1&(q+1)(ab-1)/(4Q)\\
+ y_1&2L-1&(a'_1b'-1)/Q\\
+ y_2&2L^2+L-1&a'_2\ll(Qy_1)^L,\quad b'\ll Q^L\\
+\bottomrule
+\end{array}
+\]
+Restoring the factor $4Q$, the first conductor term has exponent $2B+g+L$ and the second $B+2L^2+3L-1$. With $g=\alpha L$ their difference is $(\alpha-1)L^2+\alpha L+1>0$. The starter $4dq^2$ and its compulsory increment $(q+1)(ab-1)$ also fit the first bound.
+At an odd quarter-order this gives exponent
+\[
+ F_\alpha(L)=2(1+\alpha)L^2+(5+\alpha)L .
+\]
+
+Write an arbitrary multiple of four as $2^j u$ with $u$ odd. If $u$ exceeds a constant times $M^{F_\alpha(L)+\eps}$, double the witness at order $4u$ as needed. Otherwise Livinskyi's ordinary Hadamard bound \cite[Theorem 5.5]{liv} supplies the order whenever $2^j\gg u^{1/5}$ (the case $u=1$ is Sylvester). Since $Q\le4M$, the sufficient exponent is $(6/5)F_\alpha(L)$ with arbitrarily small slack. At $L=5$ its value is $90+176\log2<212$. This proves the absolute bound used in Theorem~\ref{th:main}.
+
+\paragraph{Conditional full-spectrum bound.}
+Under Dirichlet GRH one can use any $L>2$ in these estimates \cite{lls}. The four-divisible exponent tends to $(6/5)F_\alpha(2)<44$. In the odd-modulus proof the exponents for $v$, the Frobenius bracket, the singular square, the marked square and the increment become
+$L^2+2,\ 2L+1,\ 29.6,\ 2L,\ 3L$, respectively, up to arbitrary slack. The first follows by choosing $z$ with exponent $L$, $\ell$ with exponent $L^2$, and allowing one power each for $j$ and $u$. Their sum tends to $50.6$. The odd square branch has exponent $29.6+5L$, and the ordinary Paley branch has exponent $L^2+5L$. Consequently $CM^{51}$ suffices in Theorem~\ref{th:main} under Dirichlet GRH, with the same qualification on Beth's constant.
+
+
+\paragraph{Manuscript preparation.}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\clearpage
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{andres} \href{https://github.com/4ndrxxs}{Andrea} (4ndrxxs), \emph{Square norms and the orders of modular Hadamard matrices}, manuscript and accompanying proofs, \href{https://github.com/4ndrxxs/kuperberg-modular-hadamard/tree/ba8b1fce8eae1cd6b6c0a8018aa4df210af98555/paper}{revision \texttt{ba8b1fc}}.
+\bibitem{bennett} M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer, \emph{Explicit bounds for primes in arithmetic progressions}, \href{https://arxiv.org/abs/1802.00085}{arXiv:1802.00085}.
+\bibitem{beth} T. Beth, \emph{Eine Bemerkung zur Abschätzung der Anzahl orthogonaler lateinischer Quadrate mittels Siebverfahren}, Abh.\ Math.\ Sem.\ Univ.\ Hamburg \textbf{53} (1983), 284--288. \href{https://doi.org/10.1007/BF02941326}{doi:10.1007/BF02941326}.
+\bibitem{kline} J. Kline, \emph{Modular Hadamard matrices at large orders}, \href{https://doi.org/10.5281/zenodo.24421216}{Zenodo, v0.1.0}.
+\bibitem{kuperberg} V. Kuperberg, \emph{Hadamard matrices modulo $p$ and small modular Hadamard matrices}, \href{https://doi.org/10.1002/jcd.21522}{J. Combin. Des.}, \href{https://arxiv.org/abs/1409.0148}{arXiv:1409.0148}.
+\bibitem{lls} Y. Lamzouri, X. Li and K. Soundararajan, \emph{Conditional bounds for the least quadratic non-residue and related problems}, Corollary 1.2, \href{https://arxiv.org/abs/1309.3595}{arXiv:1309.3595}.
+\bibitem{ls} M. H. Lee and F. Szöllősi, \emph{Hadamard matrices modulo 5}, J. Combin. Des. \textbf{22} (2014), 171--178. \href{https://arxiv.org/abs/1307.1981}{arXiv:1307.1981}.
+\bibitem{liv} I. Livinskyi, \emph{Asymptotic existence of Hadamard matrices}, MSc thesis, University of Manitoba (2012), \href{https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/46d98169-d70f-4d13-b3c7-a657d0ce68e2/content}{Section 5.3, Theorem 5.5}.
+\bibitem{marosi} Mapika mathematical research (\href{https://github.com/Mapika}{Mark Marosi}), \href{https://github.com/Mapika/math/blob/cb907381a2dcf27708f9b22225be7be02b8c8b1e/research/modular-hadamard/asymptotic-modular-hadamard.tex}{\emph{Modular Hadamard matrices at every sufficiently large multiple of four}}, with accompanying \href{https://github.com/Mapika/math/tree/cb907381a2dcf27708f9b22225be7be02b8c8b1e/Unsolved/Papers}{odd-spectrum and phase-multiplication proofs} and \href{https://github.com/Mapika/math/blob/cb907381a2dcf27708f9b22225be7be02b8c8b1e/search/Wiki2/xia_difference_sets_blueprint.md}{Xia difference-set blueprint}, revision \texttt{cb90738}.
+\bibitem{mb} O. Marrero and A. T. Butson, \href{https://doi.org/10.1016/0097-3165(73)90073-3}{\emph{Modular Hadamard matrices and related designs}}, J. Combin. Theory Ser. A \textbf{15} (1973), 257--269.
+\bibitem{bw} P. Wocjan and T. Beth, \emph{New construction of mutually unbiased bases in square dimensions}, Section 4, \href{https://arxiv.org/abs/quant-ph/0407081}{arXiv:quant-ph/0407081}.
+\bibitem{sy} J. Seberry and M. Yamada, \href{https://documents.uow.edu.au/~jennie/WEBPDF/139_1990.pdf}{\emph{On the products of Hadamard matrices, Williamson matrices and other orthogonal matrices using M-structures}}, J. Combin. Math. Combin. Comput. \textbf{7} (1990), 97--137.
+\bibitem{xia} M. Xia, T. Xia, J. Seberry and G. Zuo, \href{https://ajc.maths.uq.edu.au/pdf/32/ajc_v32_p061.pdf}{\emph{A new method for constructing T-matrices}}, Australas. J. Combin. \textbf{32} (2005), 61--78, Theorem 6.
+\bibitem{wallis} W. D. Wallis, \href{https://doi.org/10.1080/03081088608817732}{\emph{Embedding matrices in Hadamard matrices}}, Linear Multilinear Algebra \textbf{19} (1986), 387--388.
+\bibitem{craigen} R. Craigen, \href{https://doi.org/10.1080/03081089108818059}{\emph{Embedding rectangular matrices in Hadamard matrices}}, Linear Multilinear Algebra \textbf{29} (1991), 91--92.
+\bibitem{xyl} T. Xylouris, \emph{Linniks Konstante ist kleiner als 5}, \href{https://doi.org/10.22405/2226-8383-2018-19-3-80-94}{Chebyshevskii Sb. \textbf{19} (2018), 80--94}, Theorem 1.
+\bibitem{yum} K. Yum, \href{https://doi.org/10.5281/zenodo.24743367}{\emph{Modular Hadamard matrices modulo 256 of every order divisible by four}}, Zenodo, version 2.
+\end{thebibliography}
+\endgroup
+\end{document}

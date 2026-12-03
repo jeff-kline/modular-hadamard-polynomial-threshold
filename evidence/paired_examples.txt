@@ -1,0 +1,3 @@
+Five periodic pairs passed all 437 nonzero shifts
+Order 442, residue 7 mod 15: both Grams passed 97461 pairs each
+Order 986, residue 11 mod 15: both Grams passed 485605 pairs each
