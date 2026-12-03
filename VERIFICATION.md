@@ -34,3 +34,5 @@ The additional C++17 executable in `make verify` constructs the sign entries of 
 The 18-page release candidate built without LaTeX warnings. Its SHA-256 is `8db2a0739110da963b34ac82408c992fb11231efc5c551284fbbc7a364cda3a7`. The `make verify` run matched all four pinned outputs.
 
 After the author's wording edits, GitHub’s renderer recognized all 28 README math spans. The rebuilt PDF contains the equivalence convention in the abstract.
+
+The v0.2.0 living PDF includes the version DOI on its title page. Its SHA-256 is `5c1174981052e79566dfb3ffec900fd1aa7f433dc7b063673c51fb976c466a4e`. The archived PDF is identified above.

@@ -1,6 +1,19 @@
 # Admission record
 
-**Version 0.2.0 release candidate, 3 December 2026. Current verdict: NOT YET ADMITTED.** The author approved the local freeze with the Marrero–Butson credit in the README. P1 and A1 passed the bounded priority and claim checks. R1 is partial pending public release and archival verification. See the [priority comparison](audit/prior-art.md), [proof review](audit/review.md) and [verification record](VERIFICATION.md).
+Current verdict: ADMITTED (3 December 2026, Chicago), version 0.2.0.
+
+[GitHub Release](https://github.com/jeff-kline/modular-hadamard-polynomial-threshold/releases/tag/v0.2.0) · [Version DOI 10.5281/zenodo.24787793](https://doi.org/10.5281/zenodo.24787793) · [All versions](https://doi.org/10.5281/zenodo.24767840) · [Public Work entry](https://jeff-kline.github.io/#project-modular-hadamard-polynomial-threshold)
+
+The annotated tag resolves to `15fcd497932cf0a216bb788ebe9edc5aab743d8b`. P1 passed the [bounded comparison](audit/prior-art.md), including the Marrero–Butson 1972 constructions. A1 passed the [proof and attribution review](audit/review.md) and author sign-off on the public prose. R1 passed the clean rebuild, all four verification targets, the archive comparison and public site readback. Site commit `2e0f4dbbf55a1d708d1327adbc8314276d0ac421` gives the linear prescribed-side result and links the version DOI. Independent expert review is pending, and the effectiveness qualification on Beth’s cutoff applies.
+
+Zenodo lists Jeffery Kline as creator, the paper title, version v0.2.0, publication date 2026-12-03, type Software, the GPL-3.0-only license, and the tagged GitHub source. The downloaded file `jeff-kline/modular-hadamard-polynomial-threshold-v0.2.0.zip` matched both downloads of GitHub’s tag zipball. All 22 entries in the archive manifest verified. The archived-state audit passed all 11 checks.
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Zenodo archive and both GitHub zipballs | 415923 | `c64c93a1d9719411bc46c216e9889bee6fdc6d42c192e7e6272023ea502e8538` |
+| Both local git archives with prefix `modular-hadamard-polynomial-threshold-0.2.0/` | 415195 | `8e81ffb3b4757406461ceb9e9df7682586f3d02b9f905a3db6713f34ef974509` |
+
+The provider file also matched Zenodo’s MD5, `33d3a1d24663b5e87e7191064553601c`. The tag preserves its release-candidate label. This living paper adds the version DOI to its title block.
 
 ## Archived first edition
 
